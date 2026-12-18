@@ -1,0 +1,10 @@
+.idea/
+*.iml
+target/
+*.log
+.env
+conexion.properties
+*.zip
+*.pptx
+*.docx
+*.pdf

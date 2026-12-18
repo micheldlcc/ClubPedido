@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "club pedido",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Catálogo inicial",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/productos",
+        "header": []
+      }
+    },
+    {
+      "name": "02 Cotizar con $350",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/cotizaciones?presupuesto=350",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productos\": [\n    {\n      \"productoId\": 4,\n      \"cantidad\": 2\n    },\n    {\n      \"productoId\": 3,\n      \"cantidad\": 3\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 Crear pedido y copiar ID",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/pedidos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productos\": [\n    {\n      \"productoId\": 4,\n      \"cantidad\": 2\n    },\n    {\n      \"productoId\": 3,\n      \"cantidad\": 3\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 Ver la reserva",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/productos",
+        "header": []
+      }
+    },
+    {
+      "name": "05 Stock insuficiente (409)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/cotizaciones?presupuesto=350",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productos\": [\n    {\n      \"productoId\": 4,\n      \"cantidad\": 999\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 Modificar pedido",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8080/pedidos/ID",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productos\": [\n    {\n      \"productoId\": 4,\n      \"cantidad\": 1\n    },\n    {\n      \"productoId\": 3,\n      \"cantidad\": 3\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 Existencia del café",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/productos/4",
+        "header": []
+      }
+    },
+    {
+      "name": "08 Cancelar pedido",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8080/pedidos/ID",
+        "header": []
+      }
+    },
+    {
+      "name": "09 Doble cancelación (409)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8080/pedidos/ID",
+        "header": []
+      }
+    },
+    {
+      "name": "10 Inventario final",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/productos",
+        "header": []
+      }
+    },
+    {
+      "name": "11 Historial de pedidos",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/pedidos",
+        "header": []
+      }
+    }
+  ]
+}
